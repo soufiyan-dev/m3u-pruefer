@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>M3U-Prüfer: Senderliste prüfen, ohne sie hochzuladen</title>
+<meta name="description" content="Prüft M3U-Senderlisten auf Formatfehler, direkt im Browser. Die Liste verlässt Ihr Gerät nicht. Kostenlos und quelloffen.">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+<h1>M3U-Prüfer</h1>
+<p>Findet Formatfehler in Senderlisten. Alles läuft in Ihrem Browser, die Liste wird nicht hochgeladen.</p>
+<label for="datei">Datei öffnen</label>
+<input type="file" id="datei" accept=".m3u,.m3u8,text/plain">
+<label for="text">Oder Inhalt einfügen</label>
+<textarea id="text" rows="10" spellcheck="false" placeholder="#EXTM3U"></textarea>
+<div class="knoepfe">
+<button id="pruefen" type="button">Prüfen</button>
+<button id="beispiel" type="button" class="zweit">Beispiel mit Fehlern</button>
+<button id="schwaerzen" type="button" class="zweit">Zugangsdaten schwärzen</button>
+</div>
+<section id="ergebnis" aria-live="polite"></section>
+<h2>Was geprüft wird</h2>
+<ul>
+<li>Kopfzeile, fehlende Adressen, umgebrochene Zeilen und doppelte Einträge</li>
+<li>Webseiten oder JSON, die statt einer Liste geliefert wurden</li>
+<li>beschädigte Umlaute und unsichtbare Zeichen am Dateianfang</li>
+<li>Adressen, in denen vermutlich Zugangsdaten stehen</li>
+</ul>
+<p>Der Prüfer ruft keine Adressen auf. Er kann nicht sagen, ob ein Sender läuft oder ob ein Anbieter die nötigen Rechte hat. Kontrollieren Sie eine geschwärzte Liste, bevor Sie sie weitergeben.</p>
+</main>
+<footer><p>Ein quelloffenes Werkzeug vom Team hinter <a href="https://sat-iptv.de/">SAT-IPTV.de</a>, einem Anbieter von IPTV-Abos. Hintergrund: <a href="https://sat-iptv.de/ratgeber/was-ist-iptv/">Was ist IPTV?</a></p></footer>
+<script src="pruefer.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>
